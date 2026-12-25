@@ -1,19 +1,30 @@
 class Solution {
     public int thirdMax(int[] nums) {
-        Arrays.sort(nums);
+        long first = Long.MIN_VALUE;
+        long second = Long.MIN_VALUE;
+        long third = Long.MIN_VALUE;
 
-        int count = 1;
+        for (int num : nums) {
 
-        for (int j = nums.length - 1; j > 0; j--) {
-            if (nums[j] != nums[j - 1]) {
-                count++;
+            // Skip duplicates
+            if (num == first || num == second || num == third) {
+                continue;
             }
 
-            if (count == 3) {
-                return nums[j - 1];
+            if (num > first) {
+                third = second;
+                second = first;
+                first = num;
+            }
+            else if (num > second) {
+                third = second;
+                second = num;
+            }
+            else if (num > third) {
+                third = num;
             }
         }
 
-        return nums[nums.length - 1];
+        return third == Long.MIN_VALUE ? (int) first : (int) third;
     }
 }
