@@ -1,23 +1,15 @@
 class Solution {
     public int[] replaceElements(int[] arr) {
-        int i=0;
+        int max = -1;
 
-        for( i =0;i<arr.length-1;i++){
-            int max = arr[i+1];
-            for(int j = i+1;j<arr.length;j++){
-                if(max<arr[j]){
-                    max = arr[j];
-                }
-                
-            }
-            
-            arr[i]=max;
-           
-            
+        for (int i = arr.length - 1; i >= 0; i--) {
+            int current = arr[i];
 
+            arr[i] = max;
+
+            max = Math.max(max, current);
         }
-        arr[i] = -1;
+
         return arr;
-        
     }
 }
