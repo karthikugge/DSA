@@ -5,24 +5,24 @@ class Solution {
         int n = nums.length;
         int[] result = new int[n];
 
-        int left = 0;
-        int right = n - 1;
-        int index = n - 1;
+        int i = 0;
+        int j = n - 1;
+        int k = n - 1;
 
-        while (left <= right) {
+        while (i <= j) {
 
-            int leftSquare = nums[left] * nums[left];
-            int rightSquare = nums[right] * nums[right];
+            int leftSquare = nums[i] * nums[i];
+            int rightSquare = nums[j] * nums[j];
 
             if (leftSquare > rightSquare) {
-                result[index] = leftSquare;
-                left++;
+                result[k] = leftSquare;
+                i++;
             } else {
-                result[index] = rightSquare;
-                right--;
+                result[k] = rightSquare;
+                j--;
             }
 
-            index--;
+            k--;
         }
 
         return result;
