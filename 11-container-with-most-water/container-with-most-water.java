@@ -6,19 +6,17 @@ class Solution {
         int j = height.length - 1;
 
         while (i < j) {
-            int area = 0;
+            int h = height[i] < height[j] ? height[i] : height[j];
+            int area = h * (j - i);
+
+            if (area > maxarea) {
+                maxarea = area;
+            }
 
             if (height[i] < height[j]) {
-                area = height[i] * (j - i);
                 i++;
-            }
-            else {
-                area = height[j] * (j - i);
+            } else {
                 j--;
-            }
-
-            if (maxarea < area) {
-                maxarea = area;
             }
         }
 
